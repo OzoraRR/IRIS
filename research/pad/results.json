@@ -1,0 +1,55 @@
+{
+  "epochs": [
+    8,
+    62,
+    11
+  ],
+  "validation": {
+    "clips": 60,
+    "apcer": 0.022222222222222223,
+    "bpcer": 0.0,
+    "acer": 0.011111111111111112,
+    "by_type": {
+      "cut": {
+        "accepted": 0,
+        "total": 15
+      },
+      "live": {
+        "accepted": 15,
+        "total": 15
+      },
+      "video": {
+        "accepted": 1,
+        "total": 15
+      },
+      "warped": {
+        "accepted": 0,
+        "total": 15
+      }
+    }
+  },
+  "test": {
+    "clips": 360,
+    "apcer": 0.15185185185185185,
+    "bpcer": 0.05555555555555555,
+    "acer": 0.1037037037037037,
+    "by_type": {
+      "cut": {
+        "accepted": 14,
+        "total": 90
+      },
+      "live": {
+        "accepted": 85,
+        "total": 90
+      },
+      "video": {
+        "accepted": 13,
+        "total": 90
+      },
+      "warped": {
+        "accepted": 14,
+        "total": 90
+      }
+    }
+  }
+}

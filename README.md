@@ -91,3 +91,7 @@ The bundled [YuNet model](iris/models/yunet.onnx) ships with its [MIT notice](ir
 ### Phase 4 · Offline verification
 
 [Read the paired RGB benchmark](research/phase4.md) for acquisition coverage, calibration, false matches, false nonmatches and CPU latency. The pilot is separate from system login.
+
+### Phase 5 · Passive RGB liveness
+
+[Training and held-out results](research/pad/README.md) for a custom texture-based neural classifier. The model remains isolated from login because it misclassified 41 of 270 attack clips.
