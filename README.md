@@ -87,3 +87,7 @@ The bundled [YuNet model](iris/models/yunet.onnx) ships with its [MIT notice](ir
 ## IRIS v2 research
 
 [Run the local evaluation suite](research/README.md) to separate camera, lighting, face detection and identity comparison failures. All live tests are opt-in and independent of system login.
+
+### Phase 4 · Offline verification
+
+[Read the paired RGB benchmark](research/phase4.md) for acquisition coverage, calibration, false matches, false nonmatches and CPU latency. The pilot is separate from system login.

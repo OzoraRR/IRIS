@@ -100,7 +100,7 @@ class Models:
             raise ValueError("Unexpected output size")
         return normalize(result)
 
-    def sample(self, frame, index):
+    def sample(self, frame, index, *, skip_multiple=False):
         h, w = frame.shape[:2]
         faces = self.det.detect(
             cv2.resize(frame, (320, 192), interpolation=cv2.INTER_AREA)
@@ -108,6 +108,8 @@ class Models:
         if faces is None or len(faces) == 0:
             return None
         if len(faces) > 1:
+            if skip_multiple:
+                return None
             raise SystemExit("Multiple faces detected. Retry alone.")
         rect = region(faces[0], w, h)
         if rect is None:

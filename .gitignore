@@ -29,3 +29,8 @@ backups/
 !iris/models/yunet.onnx
 *.ckpt
 *.safetensors
+
+# Research datasets
+*.tgz
+*.tar.gz
+*.jpeg

@@ -1,0 +1,50 @@
+{
+  "protocol": "iris-lfw-v1",
+  "seed": 2404,
+  "target_fmr": 0.01,
+  "planned_per_split": 64,
+  "models": {
+    "Dlib": {
+      "threshold": 0.9058677117979012,
+      "calibration_identities": 43,
+      "calibration_fmr": 0.009966777408637873,
+      "genuine": 38,
+      "nonmatch": 1406,
+      "false_matches": 12,
+      "false_nonmatches": 1,
+      "fmr": 0.008534850640113799,
+      "fnmr": 0.02631578947368421,
+      "balanced_accuracy": 0.982574679943101,
+      "eer": 0.02631578947368421,
+      "median_ms": 122.69926299995859
+    },
+    "ArcFace": {
+      "threshold": 0.1503302004681315,
+      "calibration_identities": 43,
+      "calibration_fmr": 0.009966777408637873,
+      "genuine": 38,
+      "nonmatch": 1406,
+      "false_matches": 9,
+      "false_nonmatches": 0,
+      "fmr": 0.006401137980085348,
+      "fnmr": 0.0,
+      "balanced_accuracy": 0.9967994310099573,
+      "eer": 0.0,
+      "median_ms": 91.6041190002943
+    },
+    "AdaFace": {
+      "threshold": 0.14685033124307614,
+      "calibration_identities": 43,
+      "calibration_fmr": 0.009966777408637873,
+      "genuine": 38,
+      "nonmatch": 1406,
+      "false_matches": 15,
+      "false_nonmatches": 0,
+      "fmr": 0.010668563300142247,
+      "fnmr": 0.0,
+      "balanced_accuracy": 0.9946657183499289,
+      "eer": 0.0,
+      "median_ms": 46.11108599965519
+    }
+  }
+}
