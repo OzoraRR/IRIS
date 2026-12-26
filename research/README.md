@@ -25,3 +25,15 @@ Count attempts as trials. Frames from one attempt are correlated. Successful tri
 ## Decision rule
 
 If most failures occur before encoding, diagnose the camera, lighting and face localization first. Evaluate a different matcher only on usable images with consent and session-separated validation. Estimate false accepts on independent, authorized negative trials before any deployment. This branch does not train or deploy a model.
+
+## Phase 2 · Paired camera comparison
+
+Run `python -m research.compare` while sitting alone in front of the laptop. Keep the scene, distance and screen content stable throughout. The command uses the reference machine's two V4L2 interfaces sequentially. Each block discards 850 ms of warmup and analyzes 24 frames at 640 × 360. The order is RGB, IR, IR, RGB. Repeat with `--first ir` for the opposite order.
+
+The terminal shows each block and pooled results per sensor. No image, identity score or face embedding is written. Each image is converted to grayscale for a common input representation.
+
+- **median** and **contrast** are the medians of per-frame pixel intensity and the P98 minus P2 intensity span on a subsampled 8-bit image. They describe processed camera output, not calibrated light levels.
+- **gate** counts frames passing the local Howdy darkness rule after CLAHE. On RGB this is a hypothetical comparison only.
+- **raw**, **gamma** and **clahe** count exactly one YuNet detection at 0.70 after either no enhancement, gamma 0.38 or CLAHE with clip limit 2. These are measured even when the darkness gate rejects a frame.
+
+This is a paired diagnostic across short time windows, not synchronized capture. A detection cannot establish identity, liveness or authentication performance. No results are connected to PAM.
