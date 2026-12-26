@@ -1,0 +1,16 @@
+#!/bin/bash
+# Only exit 42 means PAM authenticated and QuickShell released the lock.
+ulimit -c 0
+dir="$HOME/.config/eye-lock"
+export EYE_FACE=0 PYTHONNOUSERSITE=1
+unset PYTHONHOME PYTHONPATH
+if [[ -f "$dir/face-enabled" && -r /etc/pam.d/eye-lock-face &&
+      -r /usr/lib/security/pam_howdy.so && -r "/etc/howdy/models/$(id -un).dat" ]]; then
+    export EYE_FACE=1
+fi
+if [[ -r /etc/pam.d/hyprlock && -x $HOME/.local/opt/qs-eye/qs && -s $dir/eye.mp4 ]]; then
+    /usr/bin/python -I "$dir/supervise.py" "$HOME/.local/opt/qs-eye/qs" -p "$dir/Lock.qml"
+    if [[ $? == 42 ]]; then exit 0; fi
+fi
+echo "Eye Lock unavailable, starting Hyprlock" >&2
+exec /usr/bin/hyprlock --grace 0

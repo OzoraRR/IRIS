@@ -1,0 +1,6 @@
+#!/usr/bin/bash
+# Request a switch to Hyprlock. No signals to other sessions or unlock commands.
+if systemctl --user is-active --quiet eye-lock.service; then
+    touch "$XDG_RUNTIME_DIR/eye-lock-recover"
+    hyprctl dispatch 'hl.dsp.dpms({action = "on"})'
+fi

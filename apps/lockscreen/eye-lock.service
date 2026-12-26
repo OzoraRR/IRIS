@@ -1,0 +1,9 @@
+[Unit]
+Description=Eye Lock (Quickshell with Hyprlock fallback)
+PartOf=graphical-session.target
+
+[Service]
+Type=exec
+ExecStart=%h/.config/eye-lock/eye-lock
+LimitCORE=0
+Environment=QT_QPA_PLATFORM=wayland

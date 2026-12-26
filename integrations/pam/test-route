@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+d=${1:?private build directory}
+cc -O2 -Wall -Wextra -shared -fPIC -Wl,-z,relro,-z,now -o "$d/route.so" route.c -lpam
+cc -O2 -Wall -Wextra -o "$d/test" test-route.c -lpam
+for service in face password; do
+   face=pam_deny.so; pass=pam_permit.so
+   if [[ $service == face ]]; then face=pam_permit.so; pass=pam_deny.so; fi
+   sed -E "s|/usr/local/lib/eye-sddm/route.so|$d/route.so|;s/pam_howdy.so/$face/;s/pam_faillock.so authfail.*/pam_deny.so/;s/pam_(shells|nologin|faillock|env).so.*/pam_permit.so/" face.pam > "$d/$service"
+   echo "auth required $pass" >> "$d/$service"
+done
+"$d/test" "$d"

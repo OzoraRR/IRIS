@@ -1,0 +1,10 @@
+#!/usr/bin/bash
+set -eu
+export PATH=/usr/bin:/bin
+ulimit -c 0
+cd "$(dirname "$(realpath "$0")")"
+if [[ $EUID == 0 || $(id -un) != iris_demo ]]; then echo "Run as iris_demo, without sudo."; exit 1; fi
+if [[ ! -t 0 ]]; then exec /usr/bin/kitty --title "Eye Lock Setup" /usr/bin/bash "$PWD/eye-lock-setup"; fi
+echo "Approve Howdy enrollment here. Only enroll your own face, in private."
+sudo -v
+exec /usr/bin/python -I setup.py

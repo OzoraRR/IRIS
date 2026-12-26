@@ -1,0 +1,9 @@
+[SddmGreeterTheme]
+Name=Eye Lock
+Description=Monochrome eye with local gaze tracking
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+Theme-Id=eye-lock
+Theme-API=2.0
+QtVersion=6

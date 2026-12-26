@@ -1,0 +1,11 @@
+# Eye Lock: only an explicit empty response from iris_demo selects Howdy.
+# All other cases skip these eight rules and use the stock login stack.
+auth [success=ignore default=8] /usr/local/lib/eye-sddm/route.so
+auth requisite pam_shells.so
+auth requisite pam_nologin.so
+auth requisite pam_faillock.so preauth
+auth requisite pam_faillock.so preauth dir=/run/eye-sddm-face
+auth required pam_env.so
+auth [success=1 default=bad] pam_howdy.so
+auth [default=die] pam_faillock.so authfail dir=/run/eye-sddm-face
+auth [success=done default=die] pam_faillock.so authsucc dir=/run/eye-sddm-face

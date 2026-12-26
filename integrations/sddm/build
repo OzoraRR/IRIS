@@ -1,0 +1,19 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+dest=${1:?Specify a staging directory}
+mkdir -p "$dest/Tracker"
+mkdir -p "$dest/models"
+cp ../../iris/models/* "$dest/models/"
+cp ../../iris/tracking.py "$dest/track.py"
+cp Main.qml Keyboard.qml metadata.desktop Tracking.qml worker.py "$dest/"
+for shader in gaze lid; do
+    /usr/lib/qt6/bin/qsb --qt6 -o "$dest/$shader.frag.qsb" "../../apps/lockscreen/$shader.frag"
+done
+sed -e '/id: scene$/a\    function refocus() { entry.forceActiveFocus() }' \
+    -e 's/visible: scene.scanning \&\& scene.faceEnabled/visible: !scene.busy \&\& scene.scanning \&\& scene.faceEnabled/' \
+    -e 's/scene.busy ? "Checking…"/scene.busy ? (scene.scanning ? "Scanning…" : "Checking…")/' ../../apps/lockscreen/EyeScene.qml > "$dest/EyeScene.qml"
+printf 'plugin eyetracker\n' > "$dest/Tracker/qmldir"
+/usr/lib/qt6/moc $(pkg-config --cflags Qt6Qml) tracker.cpp -o "$dest/tracker.moc"
+g++ -std=c++17 -O2 -fPIC -shared -I"$dest" tracker.cpp -o "$dest/Tracker/libeyetracker.so" $(pkg-config --cflags --libs Qt6Qml) -Wl,-z,relro,-z,now
+unlink "$dest/tracker.moc"
