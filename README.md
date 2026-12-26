@@ -83,3 +83,7 @@ Run the same vision checks as GitHub Actions with `python -m unittest discover -
 **Scope and safety.** The standalone demo is the portable entry point. The Linux integrations document a working Hyprland setup and require machine-specific configuration. They retain the original Eye Lock runtime names. Read the [integration notes](docs/integration.md) before adapting them. Face login has no evaluated liveness guarantee. Keep a password and an independent recovery path available.
 
 The bundled [YuNet model](iris/models/yunet.onnx) ships with its [MIT notice](iris/models/yunet-LICENSE). Personal face profiles, private camera captures and third-party eye textures are excluded.
+
+## IRIS v2 research
+
+[Run the local evaluation suite](research/README.md) to separate camera, lighting, face detection and identity comparison failures. All live tests are opt-in and independent of system login.
