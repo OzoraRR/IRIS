@@ -23,3 +23,9 @@ dist/
 profiles/
 captures/
 backups/
+
+# Local research weights
+*.onnx
+!iris/models/yunet.onnx
+*.ckpt
+*.safetensors
